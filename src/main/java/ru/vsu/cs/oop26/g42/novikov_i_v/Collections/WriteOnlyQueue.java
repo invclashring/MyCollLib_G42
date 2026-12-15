@@ -20,7 +20,17 @@ public class WriteOnlyQueue<T> extends AbstractQueue<T> {
 
     @Override
     public Iterator<T> iterator() {
-        throw new UnsupportedOperationException("WriteOnlyQueue: чтение запрещено");
+        return new Iterator<T>() {
+            @Override
+            public boolean hasNext() {
+                throw new UnsupportedOperationException("WriteOnlyQueue: чтение запрещено");
+            }
+
+            @Override
+            public T next() {
+                throw new UnsupportedOperationException("WriteOnlyQueue: чтение запрещено");
+            }
+        };
     }
 
     @Override

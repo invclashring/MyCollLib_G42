@@ -1,7 +1,9 @@
 package ru.vsu.cs.oop26.g42.novikov_i_v.Collections;
 
 import java.util.AbstractMap;
+import java.util.AbstractSet;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 
@@ -14,18 +16,28 @@ public class WriteOnlyMap<K, V> extends AbstractMap<K, V> {
     }
 
     @Override
-    public int size() {
-        return delegate.size();
-    }
-
-    @Override
     public Set<Entry<K, V>> entrySet() {
-        throw new UnsupportedOperationException("WriteOnlyMap: чтение запрещено");
+        return new AbstractSet<Entry<K, V>>() {
+            @Override
+            public Iterator<Entry<K, V>> iterator() {
+                throw new UnsupportedOperationException("WriteOnlyMap: чтение запрещено");
+            }
+
+            @Override
+            public int size() {
+                return delegate.size();
+            }
+        };
     }
 
     @Override
     public V get(Object key) {
         throw new UnsupportedOperationException("WriteOnlyMap: чтение запрещено");
+    }
+
+    @Override
+    public int size() {
+        return delegate.size();
     }
 
     @Override

@@ -3,6 +3,7 @@ package ru.vsu.cs.oop26.g42.novikov_i_v.Collections;
 import java.util.AbstractQueue;
 import java.util.Iterator;
 import java.util.LinkedList;
+import java.util.NoSuchElementException;
 import java.util.Queue;
 
 public class ReadOnlyQueue<T> extends AbstractQueue<T> {
@@ -14,13 +15,28 @@ public class ReadOnlyQueue<T> extends AbstractQueue<T> {
     }
 
     @Override
-    public Iterator<T> iterator() {
-        return delegate.iterator();
+    public int size() {
+        return delegate.size();
     }
 
     @Override
-    public int size() {
-        return delegate.size();
+    public Iterator<T> iterator() {
+        return new Iterator<T>() {
+            private final Iterator<T> innerIterator = delegate.iterator();
+
+            @Override
+            public boolean hasNext() {
+                return innerIterator.hasNext();
+            }
+
+            @Override
+            public T next() {
+                if (!innerIterator.hasNext()) {
+                    throw new NoSuchElementException();
+                }
+                return innerIterator.next();
+            }
+        };
     }
 
     @Override

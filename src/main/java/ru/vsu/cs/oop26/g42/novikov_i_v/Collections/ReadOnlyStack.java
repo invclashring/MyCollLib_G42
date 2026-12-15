@@ -3,6 +3,7 @@ package ru.vsu.cs.oop26.g42.novikov_i_v.Collections;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Iterator;
+import java.util.NoSuchElementException;
 
 public class ReadOnlyStack<T> extends ArrayDeque<T> {
 
@@ -19,7 +20,22 @@ public class ReadOnlyStack<T> extends ArrayDeque<T> {
 
     @Override
     public Iterator<T> iterator() {
-        return delegate.iterator();
+        return new Iterator<T>() {
+            private final Iterator<T> innerIterator = delegate.iterator();
+
+            @Override
+            public boolean hasNext() {
+                return innerIterator.hasNext();
+            }
+
+            @Override
+            public T next() {
+                if (!innerIterator.hasNext()) {
+                    throw new NoSuchElementException();
+                }
+                return innerIterator.next();
+            }
+        };
     }
 
     @Override

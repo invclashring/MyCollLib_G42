@@ -1,8 +1,11 @@
 package ru.vsu.cs.oop26.g42.novikov_i_v.Collections;
 
 import java.util.AbstractMap;
+import java.util.AbstractSet;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.Map;
+import java.util.NoSuchElementException;
 import java.util.Set;
 
 public class ReadOnlyMap<K, V> extends AbstractMap<K, V> {
@@ -15,7 +18,32 @@ public class ReadOnlyMap<K, V> extends AbstractMap<K, V> {
 
     @Override
     public Set<Entry<K, V>> entrySet() {
-        return delegate.entrySet();
+        return new AbstractSet<Entry<K, V>>() {
+            @Override
+            public Iterator<Entry<K, V>> iterator() {
+                return new Iterator<Entry<K, V>>() {
+                    private final Iterator<Entry<K, V>> innerIterator = delegate.entrySet().iterator();
+
+                    @Override
+                    public boolean hasNext() {
+                        return innerIterator.hasNext();
+                    }
+
+                    @Override
+                    public Entry<K, V> next() {
+                        if (!innerIterator.hasNext()) {
+                            throw new NoSuchElementException();
+                        }
+                        return innerIterator.next();
+                    }
+                };
+            }
+
+            @Override
+            public int size() {
+                return delegate.size();
+            }
+        };
     }
 
     @Override

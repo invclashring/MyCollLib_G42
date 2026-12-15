@@ -20,7 +20,17 @@ public class WriteOnlySet<T> extends AbstractSet<T> {
 
     @Override
     public Iterator<T> iterator() {
-        throw new UnsupportedOperationException("WriteOnlySet: чтение запрещено");
+        return new Iterator<T>() {
+            @Override
+            public boolean hasNext() {
+                throw new UnsupportedOperationException("WriteOnlySet: чтение запрещено");
+            }
+
+            @Override
+            public T next() {
+                throw new UnsupportedOperationException("WriteOnlySet: чтение запрещено");
+            }
+        };
     }
 
     @Override
