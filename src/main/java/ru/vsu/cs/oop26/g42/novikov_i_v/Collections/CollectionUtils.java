@@ -30,6 +30,16 @@ public class CollectionUtils {
         return new WriteOnlyList<>(copy);
     }
 
+    public static <T> Set<T> emptySet() {
+        return new HashSet<>();
+    }
+
+    public static <T> Set<T> singletonSet(T element) {
+        Set<T> set = new HashSet<>();
+        set.add(element);
+        return set;
+    }
+
     public static <T> Set<T> readOnlySet(Set<T> source) {
         Set<T> copy = new HashSet<>();
         for (T item : source) {
@@ -44,6 +54,16 @@ public class CollectionUtils {
             copy.add(item);
         }
         return new WriteOnlySet<>(copy);
+    }
+
+    public static <K, V> Map<K, V> emptyMap() {
+        return new HashMap<>();
+    }
+
+    public static <K, V> Map<K, V> singletonMap(K key, V value) {
+        Map<K, V> map = new HashMap<>();
+        map.put(key, value);
+        return map;
     }
 
     public static <K, V> Map<K, V> readOnlyMap(Map<K, V> source) {
@@ -62,6 +82,16 @@ public class CollectionUtils {
         return new WriteOnlyMap<>(copy);
     }
 
+    public static <T> Queue<T> emptyQueue() {
+        return new LinkedList<>();
+    }
+
+    public static <T> Queue<T> singletonQueue(T element) {
+        Queue<T> queue = new LinkedList<>();
+        queue.offer(element);
+        return queue;
+    }
+
     public static <T> Queue<T> readOnlyQueue(Queue<T> source) {
         Queue<T> copy = new LinkedList<>();
         for (T item : source) {
@@ -76,6 +106,16 @@ public class CollectionUtils {
             copy.offer(item);
         }
         return new WriteOnlyQueue<>(copy);
+    }
+
+    public static <T> Deque<T> emptyStack() {
+        return new ArrayDeque<>();
+    }
+
+    public static <T> Deque<T> singletonStack(T element) {
+        Deque<T> stack = new ArrayDeque<>();
+        stack.push(element);
+        return stack;
     }
 
     public static <T> Deque<T> readOnlyStack(Deque<T> source) {
