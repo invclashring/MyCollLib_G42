@@ -41,6 +41,11 @@ public class ReadOnlyList<T> extends AbstractList<T> {
                 }
                 return innerIterator.next();
             }
+
+            @Override
+            public void remove() {
+                throw new UnsupportedOperationException("ReadOnlyList: удаление через итератор запрещено");
+            }
         };
     }
 

@@ -36,6 +36,11 @@ public class ReadOnlySet<T> extends AbstractSet<T> {
                 }
                 return innerIterator.next();
             }
+
+            @Override
+            public void remove() {
+                throw new UnsupportedOperationException("ReadOnlySet: удаление через итератор запрещено");
+            }
         };
     }
 

@@ -29,6 +29,11 @@ public class WriteOnlyStack<T> extends ArrayDeque<T> {
             public T next() {
                 throw new UnsupportedOperationException("WriteOnlyStack: чтение запрещено");
             }
+
+            @Override
+            public void remove() {
+                throw new UnsupportedOperationException("WriteOnlyStack: удаление через итератор запрещено");
+            }
         };
     }
 

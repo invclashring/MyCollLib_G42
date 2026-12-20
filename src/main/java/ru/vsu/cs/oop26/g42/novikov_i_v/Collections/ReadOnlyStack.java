@@ -35,6 +35,11 @@ public class ReadOnlyStack<T> extends ArrayDeque<T> {
                 }
                 return innerIterator.next();
             }
+
+            @Override
+            public void remove() {
+                throw new UnsupportedOperationException("ReadOnlyStack: удаление через итератор запрещено");
+            }
         };
     }
 

@@ -20,7 +20,22 @@ public class WriteOnlyMap<K, V> extends AbstractMap<K, V> {
         return new AbstractSet<Entry<K, V>>() {
             @Override
             public Iterator<Entry<K, V>> iterator() {
-                throw new UnsupportedOperationException("WriteOnlyMap: чтение запрещено");
+                return new Iterator<Entry<K, V>>() {
+                    @Override
+                    public boolean hasNext() {
+                        throw new UnsupportedOperationException("WriteOnlyMap: чтение запрещено");
+                    }
+
+                    @Override
+                    public Entry<K, V> next() {
+                        throw new UnsupportedOperationException("WriteOnlyMap: чтение запрещено");
+                    }
+
+                    @Override
+                    public void remove() {
+                        throw new UnsupportedOperationException("WriteOnlyMap: удаление запрещено");
+                    }
+                };
             }
 
             @Override

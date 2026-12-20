@@ -30,6 +30,11 @@ public class WriteOnlyQueue<T> extends AbstractQueue<T> {
             public T next() {
                 throw new UnsupportedOperationException("WriteOnlyQueue: чтение запрещено");
             }
+
+            @Override
+            public void remove() {
+                throw new UnsupportedOperationException("WriteOnlyQueue: удаление через итератор запрещено");
+            }
         };
     }
 

@@ -35,6 +35,11 @@ public class WriteOnlyList<T> extends AbstractList<T> {
             public T next() {
                 throw new UnsupportedOperationException("WriteOnlyList: чтение запрещено");
             }
+
+            @Override
+            public void remove() {
+                throw new UnsupportedOperationException("WriteOnlyList: удаление через итератор запрещено");
+            }
         };
     }
 

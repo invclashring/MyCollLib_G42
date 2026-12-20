@@ -30,6 +30,11 @@ public class WriteOnlySet<T> extends AbstractSet<T> {
             public T next() {
                 throw new UnsupportedOperationException("WriteOnlySet: чтение запрещено");
             }
+
+            @Override
+            public void remove() {
+                throw new UnsupportedOperationException("WriteOnlySet: удаление через итератор запрещено");
+            }
         };
     }
 

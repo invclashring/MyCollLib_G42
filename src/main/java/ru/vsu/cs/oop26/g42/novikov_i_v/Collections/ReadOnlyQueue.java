@@ -36,6 +36,11 @@ public class ReadOnlyQueue<T> extends AbstractQueue<T> {
                 }
                 return innerIterator.next();
             }
+
+            @Override
+            public void remove() {
+                throw new UnsupportedOperationException("ReadOnlyQueue: удаление через итератор запрещено");
+            }
         };
     }
 

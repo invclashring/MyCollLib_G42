@@ -36,6 +36,11 @@ public class ReadOnlyMap<K, V> extends AbstractMap<K, V> {
                         }
                         return innerIterator.next();
                     }
+
+                    @Override
+                    public void remove() {
+                        throw new UnsupportedOperationException("ReadOnlyMap: удаление через итератор запрещено");
+                    }
                 };
             }
 
